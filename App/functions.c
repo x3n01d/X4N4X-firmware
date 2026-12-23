@@ -241,9 +241,8 @@ void FUNCTION_Select(FUNCTION_Type_t Function)
 
     if ((Function == FUNCTION_RECEIVE || Function == FUNCTION_MONITOR ||
          Function == FUNCTION_INCOMING) && gRxVfo != NULL) {
-        /* X4N4X: RX LED colour - 70cm yellow (red+green), other bands green */
-        const uint32_t ledF = gRxVfo->pRX->Frequency;
-        const bool ledYellow = (ledF >= 40000000u && ledF <= 47000000u);
+        /* X4N4X: RX LED colour can be GREEN or YELLOW. */
+        const bool ledYellow = gSetting_set_led_rx != 0u;
         BK4819_ToggleGpioOut(BK4819_GPIO5_PIN1_RED, ledYellow);
         BK4819_ToggleGpioOut(BK4819_GPIO6_PIN2_GREEN, true);
     }

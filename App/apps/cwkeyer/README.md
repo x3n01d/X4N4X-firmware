@@ -217,7 +217,7 @@ This CW Keyer-only sequencing does not change CW USB arming.
 
 ## Credits
 
-- CW Keyer application: Armel X4N4X ([@x3n01d](https://github.com/x3n01d/X4N4X-firmware)).
+- CW Keyer application: Armel F4HWN ([@armel](https://github.com/armel)).
 - Paddle keyer and contact debounce: Johan Denoyer F4WAT
   ([@jdenoy](https://github.com/jdenoy)).
 - TX sidetone approach: NR7Y's CW implementation.

@@ -1,4 +1,4 @@
-/* Copyright 2026 Armel X4N4X
+/* Copyright 2026 Armel F4HWN
  * Licensed under the Apache License, Version 2.0.
  *
  * Labs system information overlay. Static UI strings live in the app assets;

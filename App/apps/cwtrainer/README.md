@@ -192,7 +192,7 @@ reported hardware trials are described above. See [VALIDATION.md](VALIDATION.md)
 - **F4LPF:** idea, functional design, ergonomics and hardware testing.
 - **OpenAI Codex:** implementation and automated tests.
 - **ChatGPT:** technical assistance, design and contribution preparation.
-- CW USB / CW Keyer engine and USB handling adapted from work by **Armel X4N4X,
+- CW USB / CW Keyer engine and USB handling adapted from work by **X3n01d X4N4X,
   Johan Denoyer F4WAT and Sébastien F4LPF**; resident Fusion services/fonts remain
   unchanged. Existing copyright notices and Apache-2.0 licensing are retained
   (see the repository's `LICENSE`).

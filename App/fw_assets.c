@@ -1,5 +1,5 @@
-/* Copyright 2026 Armel X4N4X
- * https://github.com/x3n01d/X4N4X-firmware
+/* Copyright 2026 Armel F4HWN
+ * https://github.com/armel
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -42,16 +42,24 @@ uint32_t FW_ASSETS_PayloadSize(void)
     return (uint32_t)(__fw_assets_end - __fw_assets_start);
 }
 
+#define FW_ASSETS_ZONE_COUNT 5u
+
 void FW_ASSETS_Init(uint8_t slot)
 {
     gAssetsValid = false;
 
-    if (MB_AssetValidate(slot, FW_ASSETS_BuildId(), FW_ASSETS_PayloadSize(), NULL) != MB_OK)
-        return;
+    /* Accept a matching asset pack from any slot, starting with the running one. */
+    for (uint8_t i = 0u; i < FW_ASSETS_ZONE_COUNT; i++)
+    {
+        const uint8_t candidate = (uint8_t)((slot + i) % FW_ASSETS_ZONE_COUNT);
+        if (MB_AssetValidate(candidate, FW_ASSETS_BuildId(), FW_ASSETS_PayloadSize(), NULL) != MB_OK)
+            continue;
 
-    gAssetsDelta = MB_ASSET_REGION_BASE + (uint32_t)slot * MB_ASSET_SLOT_SIZE +
-                   MB_ASSET_HEADER_SIZE - (uint32_t)__fw_assets_start;
-    gAssetsValid = true;
+        gAssetsDelta = MB_ASSET_REGION_BASE + (uint32_t)candidate * MB_ASSET_SLOT_SIZE +
+                       MB_ASSET_HEADER_SIZE - (uint32_t)__fw_assets_start;
+        gAssetsValid = true;
+        return;
+    }
 }
 
 void FW_ASSETS_Invalidate(void)

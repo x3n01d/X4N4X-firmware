@@ -128,7 +128,7 @@ real hardware.
 
 ## License
 
-Copyright 2026 Armel X4N4X
+Copyright 2026 Armel F4HWN
 
 This application is free software, distributed under the GNU General Public
 License version 3 or, at your option, any later version

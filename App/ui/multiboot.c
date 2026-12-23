@@ -1,5 +1,5 @@
-/* Copyright 2026 Armel X4N4X
- * https://github.com/x3n01d/X4N4X-firmware
+/* Copyright 2026 Armel F4HWN
+ * https://github.com/armel
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -287,7 +287,7 @@ static void mb_render_slots(uint8_t selected,
         UI_PrintStringSmallNormal(name, MB_NAME_TEXT_X, 0, fbLine);
         if (version_len)
             GUI_DisplaySmallest(version, version_x,
-                                (uint8_t)(fbLine * 8u + 1u), false, true);
+                                (uint8_t)(fbLine * 8u + 2u), false, true);
 
         /* Selected row: fixed rounded inverse capsule around the name only. */
         if (slot == selected)

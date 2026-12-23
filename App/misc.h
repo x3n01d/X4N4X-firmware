@@ -197,6 +197,7 @@ extern enum BacklightOnRxTx_t gSetting_backlight_on_tx_rx;
     #endif
 
     extern uint8_t            gSetting_set_pwr;
+    extern uint8_t            gSetting_set_led_rx;
     extern bool               gSetting_set_ptt;
     extern uint8_t            gSetting_set_tot;
     extern uint8_t            gSetting_set_ctr;

@@ -1,5 +1,5 @@
-/* Copyright 2026 Armel X4N4X
- * https://github.com/x3n01d/X4N4X-firmware
+/* Copyright 2026 Armel F4HWN
+ * https://github.com/armel
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,6 +38,15 @@ uint8_t MB_BootResolveState(void);
  * headers merely to render their state. */
 uint8_t MB_GetRunningSlot(void);
 uint8_t MB_GetActiveBank(void);
+
+#ifdef ENABLE_FEAT_X4N4X_CPY_CFG
+/* CpyCfg choice `index` (0..MB_BANK_COUNT-2) to its destination bank: every
+ * bank but the active one, the source of the copy. */
+static inline uint8_t MB_CopyTarget(uint8_t index)
+{
+    return index < MB_GetActiveBank() ? index : (uint8_t)(index + 1u);
+}
+#endif
 
 #ifdef ENABLE_FEAT_X4N4X_MULTIBOOT_HOT_CFG
 /* Switch the live external-flash mapping after MB_SetActiveBank() has safely

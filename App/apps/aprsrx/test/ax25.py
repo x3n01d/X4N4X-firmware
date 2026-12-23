@@ -6,7 +6,7 @@ hdlc_bits(frame)            -> bits on the air before NRZI: flags, the frame
                                LSB first with bit stuffing, flags
 decode(frame)               -> "SRC>DST,PATH:info" (None if the FCS is wrong)
 
-  ax25.py [--call X4N4X]   prints the test frames and their length
+  ax25.py [--call F4HWN]   prints the test frames and their length
 """
 import argparse
 
@@ -82,7 +82,7 @@ def decode(frame):
                            "".join("," + c for c in calls[2:]), info)
 
 
-def test_frames(call="X4N4X"):
+def test_frames(call="F4HWN"):
     """name -> frame bytes. 'badfcs' has one flipped info bit: must be rejected."""
     pos = "!4850.90N/00216.25E-UV-K5 APRS RX test"
     fr = {
@@ -101,7 +101,7 @@ def test_frames(call="X4N4X"):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--call", default="X4N4X")
+    ap.add_argument("--call", default="F4HWN")
     a = ap.parse_args()
     for name, f in test_frames(a.call).items():
         print("%-7s %3d bytes  %s" % (name, len(f), decode(f)))

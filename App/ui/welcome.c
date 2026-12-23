@@ -65,7 +65,7 @@ void UI_DisplayLogo(void)
 
 #ifdef ENABLE_FEAT_X4N4X_QRCODE
 // QR code (version 4, 33x33 modules, EC level L) encoding:
-// https://github.com/x3n01d/X4N4X-firmware/uv-k1-k5v3-firmware-custom
+// https://github.com/armel/uv-k1-k5v3-firmware-custom
 // Stored in framebuffer column-major format: 5 fb-lines x 33 columns.
 // Each byte packs 8 vertical pixels (bit 0 = top). Last fb-line uses
 // only bit 0 (row 32); bits 1..7 are always 0.
@@ -88,7 +88,7 @@ static const uint8_t BITMAP_QR_GitHub_Compressed[137] FW_ASSET = {
 
 
 // QR code (version 4, 33x33 modules, EC level L) encoding:
-// https://github.com/x3n01d/X4N4X-firmware/uv-k1-k5v3-firmware-custom/wiki
+// https://github.com/armel/uv-k1-k5v3-firmware-custom/wiki
 // Stored in framebuffer column-major format: 5 fb-lines x 33 columns.
 // Last fb-line uses only bit 0 (row 32); bits 1..7 are always 0.
 //

@@ -1,6 +1,6 @@
 /* Copyright 2026 CW Trainer contributors
  * USB port and paddle engine adapted from CW USB / CW Keyer:
- * Copyright 2026 Armel X4N4X, Johan Denoyer F4WAT, Sebastien F4LPF.
+ * Copyright 2026 Armel F4HWN, Johan Denoyer F4WAT, Sebastien F4LPF.
  * Licensed under the Apache License, Version 2.0.
  * https://www.apache.org/licenses/LICENSE-2.0
  * Distributed WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.

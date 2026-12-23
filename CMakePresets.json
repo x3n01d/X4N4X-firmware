@@ -5,7 +5,7 @@
             "name": "default",
             "hidden": true,
             "vendor": {
-                "github.com/x3n01d/X4N4X-firmware/uv-k1-k5v3-firmware-custom/support-policy/1.0": {
+                "github.com/armel/uv-k1-k5v3-firmware-custom/support-policy/1.0": {
                     "notice": [
                         "SUPPORT POLICY",
                         "Most options outside ENABLE_FEAT_X4N4X_* that are intentionally set to false in this preset are unsupported unless documented otherwise.",
@@ -86,15 +86,16 @@
                 "ENABLE_FEAT_X4N4X_BEAM": false,
                 "ENABLE_FEAT_X4N4X_FOXHUNT": false,
                 "ENABLE_FEAT_X4N4X_BEACON": false,
+                "ENABLE_FEAT_X4N4X_APRS": false,
                 "ENABLE_FEAT_X4N4X_ACTION_PICKER": false,
                 "ENABLE_FEAT_X4N4X_RXTX_LOG": false,
-                "ENABLE_FEAT_X4N4X_RXTX_LOG_WRAP": false,
                 "ENABLE_FEAT_X4N4X_RXTX_LOG_K5VIEWER": false,
                 "ENABLE_FEAT_X4N4X_LOGO": false,
                 "ENABLE_FEAT_X4N4X_LOGO_SAV": false,
                 "ENABLE_FEAT_X4N4X_MENU_CAT": false,
                 "ENABLE_FEAT_X4N4X_MULTIBOOT": false,
                 "ENABLE_FEAT_X4N4X_MULTIBOOT_HOT_CFG": false,
+                "ENABLE_FEAT_X4N4X_CPY_CFG": false,
                 "ENABLE_FEAT_X4N4X_MULTIBOOT_OVERLAY": false,
                 "ENABLE_FEAT_X4N4X_OVERLAY_APPS": false,
                 "ENABLE_FEAT_X4N4X_FW_ASSETS": false,
@@ -103,14 +104,14 @@
                 "ENABLE_UART_RW_BK_REGS": false,
                 "ENABLE_SWD": false,
                 "VERSION_STRING_1": "v0.22",
-                "VERSION_STRING_2": "v7.0.0"
+                "VERSION_STRING_2": "v8.0.0"
             }
         },
         {
             "name": "Custom",
             "inherits": "default",
             "cacheVariables": {
-                "ENABLE_FEAT_X4N4X_QRCODE": false,
+                "ENABLE_FEAT_X4N4X_QRCODE": true,
                 "ENABLE_FEAT_X4N4X_MEM": true,
                 "EDITION_STRING": "Custom",
                 "TARGET": "x4n4x.custom"
@@ -141,10 +142,10 @@
                 "ENABLE_FEAT_X4N4X_BEAM": false,
                 "ENABLE_FEAT_X4N4X_FOXHUNT": false,
                 "ENABLE_FEAT_X4N4X_BEACON": false,
+                "ENABLE_FEAT_X4N4X_APRS": true,
                 "ENABLE_FEAT_X4N4X_RXTX_LOG": true,
-                "ENABLE_FEAT_X4N4X_RXTX_LOG_WRAP": false,
                 "ENABLE_FEAT_X4N4X_RXTX_LOG_K5VIEWER": true,
-                "ENABLE_FEAT_X4N4X_QRCODE": false,
+                "ENABLE_FEAT_X4N4X_QRCODE": true,
                 "ENABLE_FEAT_X4N4X_MEM": true,
                 "ENABLE_FEAT_X4N4X_LOGO": true,
                 "ENABLE_FEAT_X4N4X_LOGO_SAV": true,
@@ -152,33 +153,17 @@
                 "ENABLE_FEAT_X4N4X_ACTION_PICKER": true,
                 "ENABLE_FEAT_X4N4X_MULTIBOOT": true,
                 "ENABLE_FEAT_X4N4X_MULTIBOOT_HOT_CFG": true,
+                "ENABLE_FEAT_X4N4X_CPY_CFG": false,
                 "ENABLE_FEAT_X4N4X_MULTIBOOT_OVERLAY": true,
                 "ENABLE_FEAT_X4N4X_OVERLAY_APPS": true,
                 "ENABLE_FEAT_X4N4X_OVERLAY_BEAM": true,
                 "ENABLE_FEAT_X4N4X_OVERLAY_INFO": true,
-                "ENABLE_FEAT_X4N4X_EXT_FLASH_RW": false,
+                "ENABLE_FEAT_X4N4X_EXT_FLASH_RW": true,
                 "ENABLE_FEAT_X4N4X_FW_ASSETS": true,
                 "ENABLE_FEAT_X4N4X_SET_FNT": true,
                 "ENABLE_SWD": true,
                 "EDITION_STRING": "X4N4X",
                 "TARGET": "x4n4x.fusion"
-            }
-        },
-        {
-            "name": "Service",
-            "inherits": "Fusion",
-            "cacheVariables": {
-                "ENABLE_AIRCOPY": true,
-                "ENABLE_AIRCOPY_UART": true,
-                "ENABLE_AIRCOPY_FLASH": true,
-                "ENABLE_FEAT_X4N4X_BEAM": true,
-                "ENABLE_FEAT_X4N4X_RESCUE_OPS": false,
-                "ENABLE_FEAT_X4N4X_OVERLAY_APPS": false,
-                "ENABLE_FEAT_X4N4X_OVERLAY_BEAM": false,
-                "ENABLE_FEAT_X4N4X_OVERLAY_INFO": false,
-                "ENABLE_FEAT_X4N4X_EXT_FLASH_RW": true,
-                "EDITION_STRING": "Service",
-                "TARGET": "x4n4x.service"
             }
         }
     ],
@@ -190,10 +175,6 @@
         {
             "name": "Fusion",
             "configurePreset": "Fusion"
-        },
-        {
-            "name": "Service",
-            "configurePreset": "Service"
         }
     ]
 }

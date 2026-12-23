@@ -218,7 +218,9 @@ static void LoadSettings()
 
     // Data[0]: scanStepIndex (7:4), stepsCount (3:2), listenBw (1:0)
     settings.scanStepIndex = (Data[0] >> 4) & 0x0F;
-    if (settings.scanStepIndex > 14)
+    if (Data[4] == 0x01)
+        settings.scanStepIndex |= 0x10;
+    if (settings.scanStepIndex > S_STEP_6400_0kHz)
         settings.scanStepIndex = S_STEP_25_0kHz;
 
     settings.stepsCount = (Data[0] >> 2) & 0x03;
@@ -242,7 +244,7 @@ static void LoadSettings()
     // Data[3]: rssiTriggerLevel as uint8_t (0xFF = auto)
     settings.rssiTriggerLevel = (Data[3] == 0xFF) ? RSSI_MAX_VALUE : Data[3];
 
-    // Data[4] ~ Data[7] are free (for the moment...)
+    // Data[4] bit 0 stores the high bit of scanStepIndex.
 }
 
 static void SaveSettings()
@@ -251,7 +253,8 @@ static void SaveSettings()
     PY25Q16_ReadBuffer(0x00A148, Data, sizeof(Data));
 
     // Data[0]: scanStepIndex (7:4), stepsCount (3:2), listenBw (1:0)
-    Data[0] = (settings.scanStepIndex << 4) | (settings.stepsCount << 2) | settings.listenBw;
+    Data[0] = ((settings.scanStepIndex & 0x0F) << 4) | (settings.stepsCount << 2) | settings.listenBw;
+    Data[4] = (settings.scanStepIndex >> 4) & 0x01;
 
     // Data[1]: manualSetFlag (0), autoSensitivity (2:1)
     Data[1] = (manualSetFlag & 0x01) | ((autoSensitivity & 0x03) << 1);
@@ -442,7 +445,7 @@ static void ToggleAFDAC(bool on)
 
 static uint32_t NormalizeScanFrequency(uint32_t f)
 {
-    const uint16_t step = scanStepValues[settings.scanStepIndex];
+    const uint32_t step = scanStepValues[settings.scanStepIndex];
     return (step == 833) ? FREQUENCY_RoundToStep(f, step) : f;
 }
 
@@ -537,7 +540,7 @@ static void ResetPeak()
 
 bool IsCenterMode() { return settings.scanStepIndex < S_STEP_2_5kHz; }
 // scan step in 0.01khz
-uint16_t GetScanStep() { return scanStepValues[settings.scanStepIndex]; }
+uint32_t GetScanStep() { return scanStepValues[settings.scanStepIndex];}
 
 uint16_t GetStepsCount()
 {
@@ -545,7 +548,7 @@ uint16_t GetStepsCount()
     if (gScanRangeStart)
     {
         uint32_t range = gScanRangeStop - gScanRangeStart;
-        uint16_t step = GetScanStep();
+        uint32_t step = GetScanStep();
         return (range / step) + 1;  // +1 to include up limit
     }
 #endif
@@ -1023,11 +1026,11 @@ static void UpdateScanStep(bool inc)
 {
     if (inc)
     {
-        settings.scanStepIndex = settings.scanStepIndex != S_STEP_100_0kHz ? settings.scanStepIndex + 1 : 0;
+        settings.scanStepIndex = settings.scanStepIndex != S_STEP_6400_0kHz ? settings.scanStepIndex + 1 : 0;
     }
     else
     {
-        settings.scanStepIndex = settings.scanStepIndex != 0 ? settings.scanStepIndex - 1 : S_STEP_100_0kHz;
+        settings.scanStepIndex = settings.scanStepIndex != 0 ? settings.scanStepIndex - 1 : S_STEP_6400_0kHz;
     }
 
     settings.frequencyChangeStep = GetBW() >> 1;
@@ -1099,7 +1102,7 @@ static void ResumeSweepInDirection(bool forward)
 
 static void UpdateFreqChangeStep(bool inc)
 {
-    uint16_t diff = GetScanStep() * 4;
+    uint32_t diff = GetScanStep() * 4;
     if (inc && settings.frequencyChangeStep < 200000)
     {
         settings.frequencyChangeStep += diff;
@@ -1729,7 +1732,15 @@ static bool SpectrumColumnAtOrAboveY(const uint8_t *topY, uint8_t x, uint8_t y)
 
 static uint8_t GetScanStepTextWidth()
 {
-    return (sprintf(NULL, "%u", GetScanStep() / 100) + 4) * 4; // "%u.%02uk", 4 px advance per char
+    uint32_t value = GetScanStep() / 100;
+    uint8_t digits = 1;
+
+    while (value >= 10u) {
+        value /= 10u;
+        digits++;
+    }
+
+    return (digits + 4u) * 4u; // "%u.%02uk", 4 px advance per char
 }
 
 static uint8_t GetBwTextWidth()

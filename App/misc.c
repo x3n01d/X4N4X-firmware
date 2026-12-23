@@ -121,6 +121,7 @@ enum BacklightOnRxTx_t gSetting_backlight_on_tx_rx;
 
 #ifdef ENABLE_FEAT_X4N4X
     uint8_t       gSetting_set_pwr = 1;
+    uint8_t       gSetting_set_led_rx = 1; // 0=GREEN, 1=YELLOW
     bool          gSetting_set_ptt = 0;
     uint8_t       gSetting_set_tot = 0;
     uint8_t       gSetting_set_ctr = 10;

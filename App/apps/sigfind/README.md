@@ -6,7 +6,7 @@ finds any carrier: a 121.5 / 243 MHz homing beacon, a fox, an interferer. It
 also tells you whether the signal is a real distress beacon: the ELT detector
 recognises the homer's swept tone and shows `ELT` in the status bar.
 
-Forked from Armel X4N4X's FoxHunt app. Needs a Labs or Fusion_ firmware
+Forked from X3n01d X4N4X's FoxHunt app. Needs a Labs or Fusion_ firmware
 v6.3.0 or later (app API level 3, with `handoff_read` and `vfo_stage` for the
 return hand-off). 3,084 bytes of the 4 KiB overlay, version 1.9.
 

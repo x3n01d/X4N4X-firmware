@@ -1,5 +1,5 @@
-/* Copyright 2026 Armel X4N4X
- * https://github.com/x3n01d/X4N4X-firmware
+/* Copyright 2026 Armel F4HWN
+ * https://github.com/armel
  *
  * USB-C paddle port and paddle keyer,
  * Copyright 2026 Johan Denoyer F4WAT

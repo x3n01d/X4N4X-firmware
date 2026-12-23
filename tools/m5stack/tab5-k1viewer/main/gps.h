@@ -1,7 +1,7 @@
 /*
  * M5Stack GPS unit input for the Tab5 K1Viewer.
  *
- * Copyright 2026 Armel X4N4X
+ * Copyright 2026 Armel F4HWN
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 

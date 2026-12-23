@@ -33,6 +33,9 @@ void ACTION_Scan(bool bRestart);
     void ACTION_FM(void);
 #endif
 void ACTION_SwitchDemodul(void);
+#if defined(ENABLE_SPECTRUM) || defined(ENABLE_FEAT_X4N4X_OVERLAY_APPS)
+void ACTION_Spectrum(void);
+#endif
 
 #ifdef ENABLE_FEAT_X4N4X
     void ACTION_RxMode(void);
@@ -52,9 +55,6 @@ void ACTION_SwitchDemodul(void);
     #ifdef ENABLE_FEAT_X4N4X_RESCUE_OPS
         void ACTION_Power_High(void);
         void ACTION_Remove_Offset(void);
-    #endif
-    #ifdef ENABLE_FEAT_X4N4X_RXTX_LOG
-        void ACTION_RxTxLog(void);
     #endif
 #endif
 

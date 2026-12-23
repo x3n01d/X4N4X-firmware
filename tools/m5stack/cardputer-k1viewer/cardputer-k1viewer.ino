@@ -1,7 +1,7 @@
 /*
  * Standalone K1Viewer client for the M5Stack Cardputer.
  *
- * Copyright 2026 Armel X4N4X
+ * Copyright 2026 Armel F4HWN
  * https://github.com/armel
  *
  * SPDX-License-Identifier: GPL-3.0-or-later

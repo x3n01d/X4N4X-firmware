@@ -146,7 +146,7 @@ vitesse. Pile réelle et RF à mesurer sur poste. Aucun lien avec la PR #699.
 - **F4LPF** : idée, conception fonctionnelle, ergonomie et essais matériels.
 - **OpenAI Codex** : implémentation et tests automatisés.
 - **ChatGPT** : assistance technique, conception et préparation de la contribution.
-- Moteur/USB adaptés de CW USB/CW Keyer : **Armel X4N4X, Johan Denoyer F4WAT,
+- Moteur/USB adaptés de CW USB/CW Keyer : **X3n01d X4N4X, Johan Denoyer F4WAT,
   Sébastien F4LPF**. Services et polices résidents inchangés ; notices et licence
   Apache-2.0 conservées, voir `LICENSE` à la racine du dépôt.
 

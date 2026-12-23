@@ -143,7 +143,7 @@ documented in the sibling [`CW Keyer` README](../cwkeyer/README.md).
   PC link returned after exit, and no false elements appeared with the paddle
   lead close to the antenna at high power into a dummy load. The original
   implementation and test record are in
-  [PR #665](https://github.com/x3n01d/X4N4X-firmware/uv-k1-k5v3-firmware-custom/pull/665).
+  [PR #665](https://github.com/armel/uv-k1-k5v3-firmware-custom/pull/665).
 - The arming gesture and the `AUTO` / `IAMB A` / `IAMB B` keyer were tested by
   F4LPF on a UV-K5 V3 (Labs, API level 3), and on a UV-K1 by F4WAT.
 - Host tests, run from the repository root after a normal build (Python 3 and
@@ -171,7 +171,7 @@ documented in the sibling [`CW Keyer` README](../cwkeyer/README.md).
   is then followed by about 200 ms of silence before the intended mark; in
   `PADDLE`, a held paddle can stop after the first element until the window
   ends. The measurements and investigation are tracked in
-  [issue #683](https://github.com/x3n01d/X4N4X-firmware/uv-k1-k5v3-firmware-custom/issues/683).
+  [issue #683](https://github.com/armel/uv-k1-k5v3-firmware-custom/issues/683).
   Up to version 1.2, the first paddle press after a return to receive only
   prepared the transmitter and absorbed this window; since the one-time arming
   gesture, that press keys at once.
@@ -221,7 +221,7 @@ keyer, CW receive, display, settings and RF keying are shared with CW Keyer.
 - One-time arming gesture and `IAMB A` / `IAMB B` keyer modes: Sébastien
   F4LPF ([@lemiller-dev](https://github.com/lemiller-dev)), implemented and
   tested with OpenAI Codex and ChatGPT.
-- Original CW Keyer base: Armel X4N4X
-  ([@x3n01d](https://github.com/x3n01d/X4N4X-firmware)).
+- Original CW Keyer base: X3n01d X4N4X
+  ([@armel](https://github.com/armel)).
 - USB-C wiring based on KI6CR's CW adapter for the UV-K5 V3.
 - TX sidetone approach: NR7Y's CW implementation.

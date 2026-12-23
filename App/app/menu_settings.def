@@ -25,6 +25,7 @@ MENU_SETTING(MENU_D_HOLD, gEeprom.DTMF_auto_reset_time, 5, 60)
 #endif
 #if defined(ENABLE_FEAT_X4N4X)
 MENU_SETTING(MENU_SET_NAV, gEeprom.SET_NAV, 0, 1)
+MENU_SETTING(MENU_SET_LED_RX, gSetting_set_led_rx, 0, 1)
 #endif
 #if defined(ENABLE_FEAT_X4N4X_SLEEP)
 MENU_SETTING(MENU_SET_OFF, gSetting_set_off, 0, 120)

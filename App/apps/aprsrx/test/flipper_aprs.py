@@ -11,7 +11,7 @@ receiver's discriminator outputs that square wave; its audio low-pass leaves
 mostly the fundamental. The RAW durations are the square wave's half-periods,
 rounded from exact edge times so the timing error never accumulates.
 
-  flipper_aprs.py <out_dir> [--call X4N4X] [--freq 433650000]
+  flipper_aprs.py <out_dir> [--call F4HWN] [--freq 433650000]
     -> aprs_pos.sub, _digi, _msg, _status, _long, _badfcs (see ax25.test_frames)
 One frame per file: press Send once, wait ~1 s before the next one.
 """
@@ -88,7 +88,7 @@ def write_sub(path, frame, freq):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("out", nargs="?", default=".")
-    ap.add_argument("--call", default="X4N4X")
+    ap.add_argument("--call", default="F4HWN")
     ap.add_argument("--freq", type=int, default=433650000)
     a = ap.parse_args()
     if 144000000 <= a.freq <= 146000000:

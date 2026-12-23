@@ -148,7 +148,7 @@ def decode(words):
 
 
 TEST_PAGES = {
-    "alpha":   [(1234567, 3, "X4N4X: POCSAG RX test on 433.650 MHz")],
+    "alpha":   [(1234567, 3, "F4HWN: POCSAG RX test on 433.650 MHz")],
     "numeric": [(1234560, 0, "0145 67-89")],
     "two":     [(2504, 3, "DAPNET time 2026-10-13 21:07"), (165856, 3, "Second page, same transmission.")],
     "long":    [(1000001, 3, "The quick brown fox jumps over the lazy dog 0123456789 times, then again.")],

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 #
-# Copyright 2026 Armel X4N4X
+# Copyright 2026 Armel F4HWN
 # https://github.com/armel
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
@@ -746,7 +746,7 @@ def build_connect_credit_svg():
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
             f'<rect width="{w}" height="{h}" fill="#000"/>\n'
             f'<text x="{w / 2:g}" y="21" {FONT} font-size="19" font-weight="600" text-anchor="middle" '
-            'fill="#7d828a">K1Viewer \u00b7 \u00a9 2026 Armel X4N4X</text>\n'
+            'fill="#7d828a">K1Viewer \u00b7 \u00a9 2026 X3n01d X4N4X</text>\n'
             f'<text x="{w / 2:g}" y="47" {FONT} font-size="16" text-anchor="middle" fill="#5a5f66">'
             'Free software under the GNU GPL v3 or later</text>\n'
             '</svg>\n')

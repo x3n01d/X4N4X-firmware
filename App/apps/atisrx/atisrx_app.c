@@ -1,5 +1,5 @@
-/* Copyright 2026 Armel X4N4X
- * https://github.com/x3n01d/X4N4X-firmware
+/* Copyright 2026 Armel F4HWN
+ * https://github.com/armel
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -483,7 +483,7 @@ static void listen(void){
     memset(sl,0,sizeof sl);
     A->asset_read(DEMOD_INIT,&d,sizeof d);  /* initial state, then both cosine tables */
     /* Decision weights 1300 : 2100 Hz (test/model_rx.py, Demod): on ADC
-     * samples captured on a UV-K1 (ATIS DSC RX, which shares this front end),
+     * samples captured on a UV-K1 (DSC RX, which shares this front end),
      * 5:4, 4:3 and 7:5 keep 99.5 to 100 % of the bits right; the former 2:3,
      * 1:1 and 3:2 fell to about 60, 70 and 84 % (issue #705) */
     sl[0].wa=5; sl[0].wb=4;

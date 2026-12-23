@@ -213,11 +213,11 @@ def class_b19(mmsi: int = 244987654, name: str = "FLIPPER CLASS B",
     return payload_bytes(bits)
 
 
-def static_5(mmsi: int = 227123456, name: str = "X4N4X TEST",
+def static_5(mmsi: int = 227123456, name: str = "F4HWN TEST",
              destination: str = "LE HAVRE") -> bytes:
     bits = _base(5, mmsi, 424)
     put(bits, 40, 30, 1234567)
-    put_text(bits, 70, 7, "X4N4X")
+    put_text(bits, 70, 7, "F4HWN")
     put_text(bits, 112, 20, name)
     put(bits, 232, 8, 36)
     put_text(bits, 302, 20, destination)

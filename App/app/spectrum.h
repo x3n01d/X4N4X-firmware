@@ -58,7 +58,7 @@ static const uint8_t U8RssiMap[] = {
     63,
 };
 
-static const uint16_t scanStepValues[] = {
+static const uint32_t scanStepValues[] = {
     1,
     10,
     50,
@@ -74,6 +74,9 @@ static const uint16_t scanStepValues[] = {
     2500,
     5000,
     10000,
+    160000,
+    320000,
+    640000,
 };
 
 static const uint16_t scanStepBWRegValues[] = {
@@ -150,6 +153,9 @@ typedef enum ScanStep
     S_STEP_25_0kHz,
     S_STEP_50_0kHz,
     S_STEP_100_0kHz,
+    S_STEP_1600_0kHz,
+    S_STEP_3200_0kHz,
+    S_STEP_6400_0kHz,
 } ScanStep;
 
 typedef struct SpectrumSettings
@@ -172,7 +178,7 @@ typedef struct ScanInfo
     uint16_t rssi, rssiMin, rssiMax;
     uint16_t i, iPeak;
     uint32_t f, fPeak;
-    uint16_t scanStep;
+    uint32_t scanStep;
     uint16_t measurementsCount;
 } ScanInfo;
 

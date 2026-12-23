@@ -1,4 +1,4 @@
-X4N4X Edition Fusion firmware for Quansheng UV-K1 and UV-K5 V3
+X4N4X 8.0.0 Fusion firmware for Quansheng UV-K1 and UV-K5 V3
 ================================================================
 
 This product includes software originally developed by Dual Tachyon
@@ -11,15 +11,15 @@ firmware:
 
   https://github.com/egzumer/uv-k5-firmware-custom
 
-This product includes work developed by Armel / X4N4X and contributors
-for the X4N4X firmware projects, including the X4N4X Edition Fusion
-port for UV-K1 and UV-K5 V3 radios:
+This product includes work developed by Armel / F4HWN and contributors
+for the upstream X4N4X firmware projects, including the UV-K1 and
+UV-K5 V3 port used as the base for X4N4X:
 
   https://github.com/armel/uv-k5-firmware-custom
   https://github.com/armel/uv-k1-k5v3-firmware-custom
 
 The UV-K1 and UV-K5 V3 port is the result of joint work by muzkr and
-Armel / X4N4X.
+Armel / F4HWN.
 
 Additional attribution notices
 ------------------------------
@@ -32,7 +32,7 @@ others:
   fagci
   Egzumer
   muzkr
-  Armel / X4N4X
+  Armel / F4HWN
 
 Project-specific derived components
 -----------------------------------
@@ -81,5 +81,5 @@ conditions on license copies, modified-file notices, retained copyright
 and attribution notices, and NOTICE files.
 
 Attribution in this file does not imply endorsement by Dual Tachyon,
-OneOfEleven, fagci, Egzumer, muzkr, Armel / X4N4X or any other
+OneOfEleven, fagci, Egzumer, muzkr, Armel / F4HWN or any other
 contributor.
